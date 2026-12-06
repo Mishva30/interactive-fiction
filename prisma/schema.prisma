@@ -1,0 +1,63 @@
+// WHICH database. WHERE it lives is in prisma.config.mjs
+datasource db {
+  provider = "sqlite"
+}
+
+// Generates the code your app uses (prisma.story.findMany...)
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Story {
+  id           Int           @id @default(autoincrement())
+  title        String
+  summary      String        @default("")
+  published    Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+
+  scenes       Scene[]       @relation("StoryScenes")
+
+  startScene   Scene?        @relation("StoryStart", fields: [startSceneId], references: [id], onDelete: SetNull)
+  startSceneId Int?          @unique
+
+  playthroughs Playthrough[]
+}
+
+model Scene {
+  id           Int           @id @default(autoincrement())
+  title        String
+  body         String        @default("")
+  isEnding     Boolean       @default(false)
+
+  story        Story         @relation("StoryScenes", fields: [storyId], references: [id], onDelete: Cascade)
+  storyId      Int
+
+  startOf      Story?        @relation("StoryStart")
+
+  choicesOut   Choice[]      @relation("ChoiceFrom")
+  choicesIn    Choice[]      @relation("ChoiceTo")
+
+  playthroughs Playthrough[]
+}
+
+model Choice {
+  id          Int    @id @default(autoincrement())
+  text        String
+
+  fromScene   Scene  @relation("ChoiceFrom", fields: [fromSceneId], references: [id], onDelete: Cascade)
+  fromSceneId Int
+
+  toScene     Scene  @relation("ChoiceTo", fields: [toSceneId], references: [id], onDelete: Restrict)
+  toSceneId   Int
+}
+
+model Playthrough {
+  id             Int      @id @default(autoincrement())
+  createdAt      DateTime @default(now())
+
+  story          Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  storyId        Int
+
+  currentScene   Scene    @relation(fields: [currentSceneId], references: [id], onDelete: Cascade)
+  currentSceneId Int
+}
