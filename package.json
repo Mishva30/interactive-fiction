@@ -4,6 +4,7 @@
   "description": "Web Programming 2",
   "main": "index.js",
   "scripts": {
+    "setup": "prisma generate && prisma migrate dev",
     "start": "node src/server.js"
   },
   "repository": {
