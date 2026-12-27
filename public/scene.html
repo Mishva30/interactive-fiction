@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scene Editor</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <h1>Scene Editor</h1>
+    <a id="back-link" href="./index.html">Back to Story</a>
+  </header>
+
+  <p id="status" class="status" aria-live="polite"></p>
+
+  <section id="scene-section" hidden>
+    <h2 id="story-heading"></h2>
+    <form id="scene-form">
+      <label>
+        Title
+        <input id="scene-title" required>
+      </label>
+      <label>
+        Body
+        <textarea id="scene-body"></textarea>
+      </label>
+      <label class="checkbox">
+        <input id="scene-ending" type="checkbox">
+        This scene is an ending
+      </label>
+      <button id="save-scene-btn" type="submit">Save Scene</button>
+    </form>
+  </section>
+
+  <section id="choices-section" hidden>
+    <h2>Choices Leaving This Scene</h2>
+    <ul id="choice-list" class="list"></ul>
+    <p id="choices-note" class="muted"></p>
+  </section>
+
+  <script type="module" src="./js/scene.js"></script>
+</body>
+</html>

@@ -2,10 +2,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Interactive Fiction</title>
+  <title>Interactive Fiction - Stories</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <h1>Interactive Fiction</h1>
-  <p>It works!</p>
+  <header>
+    <h1>Interactive Fiction</h1>
+  </header>
+
+  <section>
+    <h2>Create a Story</h2>
+    <form id="create-story-form">
+      <label>
+        Title
+        <input id="story-title" name="title" required placeholder="The Locked Cellar">
+      </label>
+      <label>
+        Summary
+        <textarea id="story-summary" name="summary" placeholder="Short description..."></textarea>
+      </label>
+      <button id="create-btn" type="submit">Create Story</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Stories</h2>
+    <form id="filter-form" class="row">
+      <input id="search-input" type="search" placeholder="Search title or summary...">
+      <select id="published-filter">
+        <option value="">All stories</option>
+        <option value="true">Published only</option>
+        <option value="false">Drafts only</option>
+      </select>
+      <button type="submit">Filter</button>
+    </form>
+
+    <p id="status" class="status" aria-live="polite"></p>
+    <ul id="story-list" class="list"></ul>
+  </section>
+
+  <script type="module" src="./js/stories.js"></script>
 </body>
 </html>

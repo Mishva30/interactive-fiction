@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Story Editor</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <h1>Story Editor</h1>
+    <a href="./index.html">Back to Stories</a>
+  </header>
+
+  <p id="status" class="status" aria-live="polite"></p>
+
+  <section id="editor-content" hidden>
+    <div class="row">
+      <span id="published-badge" class="badge">Draft</span>
+      <button id="publish-btn" type="button">Publish Story</button>
+    </div>
+    <div id="publish-errors" class="error-box" hidden></div>
+
+    <h2>Story Details</h2>
+    <form id="story-form">
+      <label>
+        Title
+        <input id="story-title" required>
+      </label>
+      <label>
+        Summary
+        <textarea id="story-summary"></textarea>
+      </label>
+      <label>
+        Start Scene
+        <select id="start-scene"></select>
+      </label>
+      <button id="save-story-btn" type="submit">Save Story</button>
+    </form>
+  </section>
+
+  <section id="scenes-section" hidden>
+    <h2>Scenes</h2>
+    <ul id="scene-list" class="list"></ul>
+
+    <h3>Add a Scene</h3>
+    <form id="create-scene-form">
+      <label>
+        Scene Title
+        <input id="scene-title" required placeholder="The Attic">
+      </label>
+      <label>
+        Body
+        <textarea id="scene-body" placeholder="Describe what happens here..."></textarea>
+      </label>
+      <label class="checkbox">
+        <input id="scene-ending" type="checkbox">
+        This scene is an ending
+      </label>
+      <button id="create-scene-btn" type="submit">Add Scene</button>
+    </form>
+  </section>
+
+  <script type="module" src="./js/story.js"></script>
+</body>
+</html>
