@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { prisma } from '../db.js';
+import { validateStoryForPublish } from '../services/publish.js';
 
 const router = Router();
 const MAX_PER_PAGE = 50;
@@ -208,6 +209,39 @@ router.post('/:id/scenes', async (req, res) => {
   });
 
   res.status(201).json(scene);
+});
+
+// POST /api/stories/:id/publish (Rule 3: graph validation)
+router.post('/:id/publish', async (req, res) => {
+  const id = parseId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'invalid story id' });
+
+  const story = await prisma.story.findUnique({
+    where: { id },
+    include: {
+      scenes: {
+        orderBy: { id: 'asc' },
+        include: { choicesOut: true },
+      },
+    },
+  });
+
+  if (!story) return res.status(404).json({ error: 'story not found' });
+
+  const result = validateStoryForPublish(story);
+  if (!result.ok) {
+    return res.status(409).json({
+      error: 'this story cannot be published',
+      details: result.details,
+    });
+  }
+
+  const published = await prisma.story.update({
+    where: { id },
+    data: { published: true },
+  });
+
+  res.json(published);
 });
 
 export default router;
