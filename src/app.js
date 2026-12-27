@@ -1,5 +1,6 @@
 import express from 'express';
 import storyRoutes from './routes/stories.js';
+import sceneRoutes from './routes/scenes.js';
 
 const app = express();
 
@@ -11,6 +12,7 @@ app.use(express.static('public'));
 
 // 3. API routes
 app.use('/api/stories', storyRoutes);
+app.use('/api/scenes', sceneRoutes);
 
 // 4. Nothing matched -> 404
 app.use((req, res) => {

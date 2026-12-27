@@ -162,4 +162,52 @@ router.delete('/:id', async (req, res) => {
   res.status(204).end();
 });
 
+// GET /api/stories/:id/scenes
+router.get('/:id/scenes', async (req, res) => {
+  const id = parseId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'invalid story id' });
+
+  const story = await prisma.story.findUnique({ where: { id } });
+  if (!story) return res.status(404).json({ error: 'story not found' });
+
+  const scenes = await prisma.scene.findMany({
+    where: { storyId: id },
+    orderBy: { id: 'asc' },
+    include: { choicesOut: true },
+  });
+
+  res.json(scenes);
+});
+
+// POST /api/stories/:id/scenes
+router.post('/:id/scenes', async (req, res) => {
+  const id = parseId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'invalid story id' });
+
+  const story = await prisma.story.findUnique({ where: { id } });
+  if (!story) return res.status(404).json({ error: 'story not found' });
+
+  const { title, body, isEnding } = req.body ?? {};
+  if (typeof title !== 'string' || title.trim() === '') {
+    return res.status(400).json({ error: 'title is required' });
+  }
+  if (body !== undefined && typeof body !== 'string') {
+    return res.status(400).json({ error: 'body must be a string' });
+  }
+  if (isEnding !== undefined && typeof isEnding !== 'boolean') {
+    return res.status(400).json({ error: 'isEnding must be a boolean' });
+  }
+
+  const scene = await prisma.scene.create({
+    data: {
+      storyId: id,
+      title: title.trim(),
+      body: body ?? '',
+      isEnding: isEnding ?? false,
+    },
+  });
+
+  res.status(201).json(scene);
+});
+
 export default router;
